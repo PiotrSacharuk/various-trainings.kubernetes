@@ -10,3 +10,8 @@ kubectl expose pod firstpod --type=NodePort --port=80
 kubectl port-forward pod/firstpod 8080:80
 
 kubectl create deployment mynginx --image=nginx:latest
+
+kubectl create secret generic nginx-secret \
+  --from-literal=DATABASE_USER=your-secret-user \
+  --from-literal=DATABASE_PASSWORD=your-secret-pass \
+  --from-literal=API_TOKEN=your-secret-token

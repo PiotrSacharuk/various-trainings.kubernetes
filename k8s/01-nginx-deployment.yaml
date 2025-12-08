@@ -35,7 +35,21 @@ spec:
             configMapKeyRef:
               name: nginx-config
               key: LOG_LEVEL
-
+        - name: DATABASE_USER
+          valueFrom:
+            secretKeyRef:
+              name: nginx-secret
+              key: DATABASE_USER
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: nginx-secret
+              key: DATABASE_PASSWORD
+        - name: API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: nginx-secret
+              key: API_TOKEN
       volumes:
       - name: nginx-config
         configMap:
