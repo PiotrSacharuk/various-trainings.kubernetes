@@ -17,3 +17,26 @@ spec:
         image: nginx:1.25
         ports:
         - containerPort: 80
+
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+          readOnly: true
+
+        env:
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: nginx-config
+              key: APP_ENV
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: nginx-config
+              key: LOG_LEVEL
+
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: nginx-config
