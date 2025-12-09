@@ -15,3 +15,9 @@ kubectl create secret generic nginx-secret \
   --from-literal=DATABASE_USER=your-secret-user \
   --from-literal=DATABASE_PASSWORD=your-secret-pass \
   --from-literal=API_TOKEN=your-secret-token
+
+# debug applications
+kubectl describe pod <name>
+kubectl logs <name> [-c <container>] [--previous]
+kubectl exec -it <name> -- /bin/bash
+kubectl debug -it <name> --image=curlimages/curl --target=nginx -- sh
